@@ -1,0 +1,40 @@
+# Local output and Python caches
+/build/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+
+# Cartridge images, raw chips and media
+*.zip
+*.neo
+*.rom
+*.bin
+*.p1
+*.m1
+*.s1
+*.c1
+*.c2
+*.v1
+*.wav
+*.v
+*.mp3
+*.flac
+*.tar
+*.gz
+
+# Local emulator state
+/roms/
+/hash/
+/ctrlr/
+/cfg/
+/nvram/
+/sta/
+/snap/
+/memcard/
+/diff/
+/inp/
+*.nv
+*.sta
+*.log

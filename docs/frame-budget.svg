@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="312" viewBox="0 0 880 312" role="img" aria-labelledby="title desc">
+  <title id="title">Neo Geo RC2 peak CPU usage per frame in MAME</title>
+  <desc id="desc">The highest sampled frame used 181,540 of 202,752 cycles during double PRESS, leaving 21,212 cycles.</desc>
+  <rect width="880" height="312" rx="14" fill="#0c1e2e"/>
+  <g font-family="system-ui, sans-serif" fill="#fff9ed">
+    <text x="30" y="34" font-size="13" font-weight="700" fill="#edc17a" letter-spacing="2">NEO GEO  /  RC2</text>
+    <text x="850" y="34" font-size="14" text-anchor="end" fill="#bed6df">MAME 0.289    ·    MV-1 and MV-6F</text>
+    <text x="30" y="74" font-size="26" font-weight="700">Peak 68000 work per frame</text>
+    <text x="850" y="74" font-size="15" text-anchor="end">202,752 cycles available</text>
+    <text x="30" y="114" font-size="17">Double PRESS</text>
+    <rect x="217" y="98" width="417" height="21" rx="4" fill="#304758"/>
+    <rect x="217" y="98" width="373.4" height="21" rx="4" fill="#ffce78"/>
+    <text x="745" y="114" font-size="16" font-family="monospace" text-anchor="end">181,540</text>
+    <text x="850" y="114" text-anchor="end" font-size="17" font-weight="700" fill="#ffce78">89.54%</text>
+    <text x="30" y="154" font-size="17">Double X-RAY</text>
+    <rect x="217" y="138" width="417" height="21" rx="4" fill="#304758"/>
+    <rect x="217" y="138" width="371.5" height="21" rx="4" fill="#74d5cf"/>
+    <text x="745" y="154" font-size="16" font-family="monospace" text-anchor="end">180,618</text>
+    <text x="850" y="154" text-anchor="end" font-size="17" font-weight="700" fill="#74d5cf">89.08%</text>
+    <text x="30" y="194" font-size="17">Double SPIN</text>
+    <rect x="217" y="178" width="417" height="21" rx="4" fill="#304758"/>
+    <rect x="217" y="178" width="348.6" height="21" rx="4" fill="#74d5cf"/>
+    <text x="745" y="194" font-size="16" font-family="monospace" text-anchor="end">169,512</text>
+    <text x="850" y="194" text-anchor="end" font-size="17" font-weight="700" fill="#74d5cf">83.61%</text>
+    <text x="30" y="234" font-size="17">Random items</text>
+    <rect x="217" y="218" width="417" height="21" rx="4" fill="#304758"/>
+    <rect x="217" y="218" width="225.4" height="21" rx="4" fill="#74d5cf"/>
+    <text x="745" y="234" font-size="16" font-family="monospace" text-anchor="end">109,572</text>
+    <text x="850" y="234" text-anchor="end" font-size="17" font-weight="700" fill="#74d5cf">54.04%</text>
+    <path d="M30 261H850" stroke="#516876"/>
+    <text x="30" y="291" font-size="15" fill="#bed6df">Four selected scenarios    ·    Worst recorded frame across variants and boards</text>
+  </g>
+</svg>

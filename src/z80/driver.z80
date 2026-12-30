@@ -1,0 +1,889 @@
+; Z80 command queue and YM2610 driver. Channels A0 and A1 carry stereo audio.
+
+queue = 0xf800
+input = 0xf900
+output = 0xf901
+next = 0xf902
+level = 0xf904
+fade_local = 0xf905
+alarm = 0xf906
+guard_b = 0xf907
+rank = 0xf908
+protection = 0xf910
+volume_music = 0xf920
+volume_effect = 0xf921
+volume_voice = 0xf922
+mono = 0xf923
+selection = 0xf924
+console = 0xf925
+paused = 0xf926
+phase_a = 0xf927
+page_a = 0xf928
+duration_a = 0xf92a
+frames_a = 0xf92c
+remaining_a = 0xf92d
+clock_a = 0xf92e
+waiting = 0xff80
+    di
+    jp initialize
+    org 0x38
+    reti
+    org 0x66
+    push af
+    in a,(0)
+    cp 1
+    jp z,prepare_slot
+    cp 3
+    jp z,initialize
+    cp 2
+    jr c,end_nmi
+    push hl
+    push bc
+    ld b,a
+    ld a,(input)
+    ld l,a
+    ld h,0xf8
+    ld (hl),b
+    inc a
+    ld (input),a
+    out (12),a
+    pop bc
+    pop hl
+
+end_nmi:
+    pop af
+    retn
+
+; Wait for the YM2610 before writing the selected register.
+register_a:
+    push af
+
+occupied_a:
+    in a,(4)
+    and 128
+    jr nz,occupied_a
+    pop af
+    out (6),a
+    nop
+    nop
+    ld a,c
+    out (7),a
+    ret
+
+register_b:
+    cp 0x1b
+    call z,mix_b
+    push af
+
+occupied_b:
+    in a,(4)
+    and 128
+    jr nz,occupied_b
+    pop af
+    out (4),a
+    nop
+    nop
+    ld a,c
+    out (5),a
+    ret
+
+prepare_slot:
+    di
+    ld sp,0xfffc
+    call all_cutoff
+    ld c,0x30
+    ld a,0x27
+    call register_b
+    ld hl,0x0cd3
+    ld (waiting),hl
+    ld hl,0xfe18
+    ld (waiting+2),hl
+    ld a,1
+    jp waiting
+
+initialize:
+    di
+    ld sp,0xfffc
+    out (24),a
+    xor a
+    out (0),a
+    out (12),a
+    ld hl,input
+    ld de,input+1
+    ld bc,47
+    ld (hl),a
+    ldir
+    call all_cutoff
+    ld a,1
+    ld c,63
+    call register_a
+    ld a,0x26
+    ld c,198
+    call register_b
+    ld a,0x27
+    ld c,0x2a
+    call register_b
+    out (8),a
+
+loop_local:
+    in a,(6)
+    and 1
+    call nz,chain_local
+    in a,(4)
+    bit 0,a
+    call nz,clock_a_local
+    in a,(4)
+    and 2
+    call nz,tempo
+    ld a,(output)
+    ld l,a
+    ld a,(input)
+    cp l
+    jr z,loop_local
+    ld h,0xf8
+    ld a,l
+    inc a
+    ld (output),a
+    ld a,(hl)
+    call command
+    jr loop_local
+
+command:
+    cp 2
+    jp z,startup
+    cp 128
+    jp nc,mix_command
+    cp 4
+    jp z,all_cutoff
+    cp 5
+    jp z,end_alarm
+    cp 6
+    jp z,lower
+    cp 7
+    jp z,end_effects
+    cp 8
+    jp z,end_music
+    cp 9
+    jp z,game_aes
+    cp 10
+    jp z,pause_aes
+    cp 11
+    jp z,resume_aes
+    cp 12
+    jp z,menu_aes
+    cp 13
+    jp z,frame_aes
+    cp 24
+    jp z,begin_alarm
+    cp 16
+    ret c
+    cp 63
+    jp c,effect
+    cp 64
+    ret c
+    cp 73
+    jp c,music
+    cp 80
+    ret c
+    cp 121
+    ret nc
+    sub 70
+    ld d,a
+    add a,a
+    add a,d
+    jp set_alarm
+
+begin_alarm:
+    ld a,64
+
+set_alarm:
+    ld d,a
+    ld a,(alarm)
+    or a
+    jr nz,volume_b
+    ld a,d
+    ld (alarm),a
+    ld hl,data_b
+    call launch_b
+
+volume_b:
+    ld c,d
+    ld a,0x1b
+    jp register_b
+
+launch_b:
+    ld b,10
+
+setting_b:
+    ld a,(hl)
+    inc hl
+    ld c,(hl)
+    inc hl
+    call register_b
+    djnz setting_b
+    ret
+
+end_alarm:
+    ld a,(alarm)
+    or a
+    ret z
+
+cutoff_b:
+    xor a
+    ld (guard_b),a
+    ld (alarm),a
+    ld a,0x1b
+    ld c,0
+    call register_b
+    ld a,0x10
+    ld c,1
+    jp register_b
+
+end_effects:
+    ld hl,0
+    ld (protection),hl
+    ld (protection+2),hl
+    ld a,0
+    ld c,0xbc
+    call register_a
+    jp cutoff_b
+
+all_cutoff:
+    call end_effects
+
+end_music:
+    call halt_pages
+    ld hl,0
+    ld (next),hl
+    xor a
+    ld (fade_local),a
+    ld c,0x83
+    call register_a
+    ld c,3
+    jp acknowledge
+
+acknowledge:
+    ld a,0x1c
+    call register_b
+    ld a,0x1c
+    ld c,0
+    jp register_b
+
+effect:
+    push af
+    cp 25
+    jr c,mix_fx
+    cp 29
+    jr c,mix_speech
+    cp 41
+    jr z,mix_speech
+    cp 48
+    jr z,mix_speech
+    cp 49
+    jr z,mix_speech
+
+mix_fx:
+    ld a,(volume_effect)
+    jr mix_chosen
+
+mix_speech:
+    ld a,(volume_voice)
+
+mix_chosen:
+    ld (selection),a
+    pop af
+    sub 16
+    ld l,a
+    ld h,0
+    add hl,hl
+    add hl,hl
+    add hl,hl
+    ld de,sounds
+    add hl,de
+    ld a,(alarm)
+    or a
+    jr nz,effect_a
+    ld a,(guard_b)
+    or a
+    jr nz,effect_a
+    push hl
+    ld de,6
+    add hl,de
+    ld e,(hl)
+    inc hl
+    ld d,(hl)
+    pop hl
+    ld a,d
+    or e
+    jr z,effect_a
+    ld a,(hl)
+    ld (guard_b),a
+    ex de,hl
+    jp launch_b
+
+effect_a:
+    push hl
+    ld h,0xf9
+    ld a,(rank)
+    or 0x10
+    ld l,a
+    ld b,4
+    ld e,255
+
+pick:
+    ld a,(hl)
+    cp e
+    jr nc,other
+    ld e,a
+    ld d,l
+
+other:
+    inc l
+    ld a,l
+    and 3
+    or 0x10
+    ld l,a
+    djnz pick
+    ld l,d
+    ld a,d
+    inc a
+    and 3
+    ld (rank),a
+    ex de,hl
+    pop hl
+    ld a,(hl)
+    ld (de),a
+    inc hl
+    ld a,e
+    sub 0x10
+    ld c,a
+    ld b,0
+    push hl
+    ld hl,masks
+    add hl,bc
+    ld e,(hl)
+    pop hl
+    add a,2
+    ld d,a
+    ld a,e
+    or 0x80
+    ld c,a
+    xor a
+    call register_a
+    call channel
+    ld c,e
+    xor a
+    jp register_a
+
+masks:
+    db 4,8,16,32
+
+channel:
+    ld c,(hl)
+    call mix_a
+    ld a,d
+    add a,8
+    inc hl
+    call register_a
+    ld b,0x10
+
+bounds:
+    ld a,b
+    add a,d
+    ld c,(hl)
+    inc hl
+    call register_a
+    ld a,b
+    add a,8
+    ld b,a
+    cp 0x30
+    jr nz,bounds
+    ret
+
+startup:
+    call end_music
+    ld hl,sound_intro
+    jp launch
+
+music:
+    sub 64
+    add a,a
+    push af
+    call end_music
+    pop af
+    ld e,a
+    ld d,0
+    ld a,(console)
+    or a
+    jr z,track_classic
+    ld hl,titles_aes
+    add hl,de
+    ld c,(hl)
+    inc hl
+    ld b,(hl)
+    ld a,b
+    or c
+    jp nz,launch_aes
+
+track_classic:
+    ld hl,tracks
+    add hl,de
+    ld e,(hl)
+    inc hl
+    ld d,(hl)
+    ex de,hl
+    jr launch
+
+chain_local:
+    ld c,3
+    call acknowledge
+    ld hl,(next)
+    ld a,h
+    or l
+    ret z
+
+launch:
+    ld e,(hl)
+    inc hl
+    ld d,(hl)
+    inc hl
+    push hl
+    ex de,hl
+    ld (next),hl
+    pop hl
+    ld a,(hl)
+    and 31
+    ld (level),a
+    ld d,0
+    call channel
+    inc d
+    call channel
+    ld c,3
+    xor a
+    jp register_a
+
+lower:
+    ld a,1
+    ld (fade_local),a
+    ret
+
+tempo:
+    ld a,(phase_a)
+    or a
+    ld c,0x2a
+    jr z,tempo_b
+    ld c,0x2f
+
+tempo_b:
+    ld a,0x27
+    call register_b
+    ld a,(paused)
+    or a
+    ret nz
+    ld a,(guard_b)
+    or a
+    jr z,tempo_a
+    dec a
+    ld (guard_b),a
+
+tempo_a:
+    ld hl,protection
+    ld b,4
+
+time_effect:
+    ld a,(hl)
+    or a
+    jr z,time_next
+    dec (hl)
+
+time_next:
+    inc hl
+    djnz time_effect
+    ld a,(fade_local)
+    or a
+    ret z
+    cp 48
+    jp nc,end_music
+    ld e,a
+    ld d,0
+    inc a
+    ld (fade_local),a
+    ld hl,curve
+    add hl,de
+    ld a,(hl)
+    ld d,a
+    ld a,(level)
+    cp d
+    ret z
+    ld a,d
+    ld (level),a
+
+level_pair:
+    ld a,(level)
+    or 0x80
+    ld c,a
+    ld d,0
+    call mix_a
+    ld a,8
+    call register_a
+    ld a,(level)
+    or 0x40
+    ld c,a
+    call mix_a
+    ld a,9
+    jp register_a
+
+mix_command:
+    cp 154
+    ret nc
+    ld c,a
+    and 7
+    cp 5
+    ret nc
+    ld b,a
+    ld a,c
+    and 24
+    rrca
+    rrca
+    rrca
+    add a,0x20
+    ld l,a
+    ld h,0xf9
+    ld (hl),b
+    ret
+
+mix_b:
+    ld a,(volume_effect)
+    or a
+    jr z,mix_b_end
+    push hl
+    push de
+    ld d,a
+    ld e,c
+    ld hl,gains_b
+    add hl,de
+    ld c,(hl)
+    pop de
+    pop hl
+
+mix_b_end:
+    ld a,0x1b
+    ret
+
+mix_a:
+    ld a,d
+    cp 2
+    jr nc,mix_a_fx
+    ld a,(mono)
+    or a
+    jr nz,mix_fold
+    ld a,(volume_music)
+    jr mix_attenuate
+
+mix_a_fx:
+    ld a,(selection)
+
+mix_attenuate:
+    or a
+    ret z
+    cp 4
+    jr nc,mix_muted
+    push hl
+    ld h,0
+    jr mix_level
+
+mix_fold:
+    ld a,(volume_music)
+    cp 4
+    jr nc,mix_muted
+    push hl
+    ld h,8
+    ld l,a
+    ld a,c
+    or 0xc0
+    ld c,a
+    ld a,l
+
+mix_level:
+    cp 3
+    jr nz,mix_stride
+    inc a
+
+mix_stride:
+    add a,a
+    add a,a
+    add a,h
+    ld l,a
+    ld a,c
+    and 31
+    sub l
+    jr nc,mix_positive
+    xor a
+
+mix_positive:
+    ld l,a
+    ld a,c
+    and 0xc0
+    or l
+    ld c,a
+    pop hl
+    ret
+
+mix_muted:
+    ld c,0
+    ret
+
+game_aes:
+    ld a,1
+    ld (console),a
+    ret
+
+menu_aes:
+    xor a
+    ld (console),a
+    ret
+
+halt_pages:
+    xor a
+    ld (paused),a
+    ld (frames_a),a
+    ld (remaining_a),a
+    ld (clock_a),a
+    ld a,(phase_a)
+    or a
+    ret z
+
+cutoff_counter:
+    xor a
+    ld (phase_a),a
+    ld a,0x27
+    ld c,0x1a
+    jp register_b
+
+; Latch the pause and advance the active page counter once.
+pause_aes:
+    ld a,1
+    ld (paused),a
+    call frame_aes
+    ld c,0xbc
+    xor a
+    call register_a
+    ld a,(alarm)
+    or a
+    jp z,end_effects
+    ld c,0
+    ld a,0x1b
+    jp register_b
+
+frame_aes:
+    ld a,(phase_a)
+    or a
+    ret z
+    ld hl,frames_a
+    inc (hl)
+    ret
+
+; Ignore a duplicate resume. Restore the alarm level if it was active.
+resume_aes:
+    ld a,(paused)
+    or a
+    ret z
+    xor a
+    ld (paused),a
+    ld a,(alarm)
+    or a
+    ret z
+    ld c,a
+    ld a,0x1b
+    jp register_b
+
+launch_aes:
+    ld h,b
+    ld l,c
+    ld e,(hl)
+    inc hl
+    ld d,(hl)
+    inc hl
+    ld a,(hl)
+    inc hl
+    ld (level),a
+    ld (duration_a),hl
+    ex de,hl
+    ld (page_a),hl
+    call level_pair
+    ld a,0x25
+    ld c,0
+    call register_b
+    call prepare_pair
+
+prime_pair:
+    ld a,0x24
+    ld c,232
+    call register_b
+    ld a,0x27
+    ld c,0x1f
+    call register_b
+    jr guard_a
+
+clock_a_local:
+    ld a,(phase_a)
+    cp 2
+    jr z,last_phase
+    ld a,0x24
+    ld c,232
+    call register_b
+    ld a,0x25
+    ld c,0
+    call register_b
+    ld a,2
+    ld (phase_a),a
+    ld a,0x27
+    ld c,0x1f
+    jp register_b
+
+last_phase:
+    ld a,0x27
+    ld c,0x1f
+    call register_b
+
+guard_a:
+    ld a,0x24
+    ld c,88
+    call register_b
+    ld a,(paused)
+    or a
+    jr nz,lock_pair
+    ld a,(frames_a)
+    or a
+    jr nz,lock_pair
+    ld a,(clock_a)
+    or a
+    jr z,lock_pair
+    ld c,3
+    jr wait_pair
+
+lock_pair:
+    ld c,0x83
+
+wait_pair:
+    xor a
+    out (6),a
+
+wait_a:
+    in a,(4)
+    and 1
+    jr z,wait_a
+    ld a,c
+    out (7),a
+    cp 3
+    jr nz,interval_empty
+    ld a,1
+    ld (phase_a),a
+    ld a,0x27
+    ld c,0x1f
+    call register_b
+    ld a,(clock_a)
+    ld c,a
+    ld a,0x24
+    call register_b
+    ld hl,(page_a)
+    inc hl
+    inc hl
+    ld (page_a),hl
+    jr prepare_pair
+
+interval_empty:
+    ld a,(clock_a)
+    or a
+    jp z,cutoff_counter
+    ld a,(frames_a)
+    or a
+    jr z,hold_pause
+    dec a
+    ld (frames_a),a
+
+hold_pause:
+    ld a,1
+    ld (phase_a),a
+    ld a,0x27
+    ld c,0x1f
+    call register_b
+    ld a,(remaining_a)
+    inc a
+    cp 9
+    jr c,remember_remaining
+    xor a
+
+; Save the partial page state for the next resume.
+remember_remaining:
+    ld (remaining_a),a
+    ld c,213
+    ld b,1
+    cp 5
+    jr nz,period_a
+    inc c
+    ld b,0
+
+period_a:
+    ld a,0x24
+    call register_b
+    ld c,b
+    ld a,0x25
+    jp register_b
+
+prepare_pair:
+    ld hl,(duration_a)
+    ld a,(hl)
+    inc hl
+    or a
+    jr nz,pair_found
+    ld e,(hl)
+    inc hl
+    ld d,(hl)
+    inc hl
+    ld a,d
+    or e
+    jr nz,return_pair
+    ld (clock_a),a
+    ret
+
+return_pair:
+    ld c,(hl)
+    inc hl
+    ld b,(hl)
+    ld h,b
+    ld l,c
+    ld (page_a),hl
+    ex de,hl
+    ld a,(hl)
+    inc hl
+
+pair_found:
+    ld (clock_a),a
+    ld (duration_a),hl
+    ld hl,(page_a)
+    ld d,0
+    call address_page
+    inc hl
+    inc d
+
+address_page:
+    ld a,d
+    add a,0x10
+    ld c,l
+    call register_a
+    ld a,d
+    add a,0x18
+    ld c,h
+    call register_a
+    inc hl
+    ld a,d
+    add a,0x20
+    ld c,l
+    call register_a
+    ld a,d
+    add a,0x28
+    ld c,h
+    call register_a
+    dec hl
+    ret

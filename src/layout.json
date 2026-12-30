@@ -1,0 +1,1420 @@
+{
+  "version": "RC2",
+  "chips": {
+    "tgmmvs-c1.c1": "281c06457953d354a803bd2e317bcf735e28714533ed3c8441992cb1b997e33b",
+    "tgmmvs-c2.c2": "b3120e3f9868791c3f5876557fb5d439df744d90439116f327830f8f104c1a88",
+    "tgmmvs-m1.m1": "f3c9e80417ba329204360af310be25dc18f0f68fb574fe176f45d780d0838e2d",
+    "tgmmvs-p1.p1": "857c571d7378fc1694f8b4108e7e96c4bd5688dfacf61060375bf46fadeaab6a",
+    "tgmmvs-s1.s1": "fb3e21b53e9a8656e2a8a8118443c18ebbd2e0e806a425b1abc5b372f4b7010a",
+    "tgmmvs-v1.v1": "b8b40a269cf3713d149d128a368c1c432fff836f1d37309d0c3dc5c3f6415c66"
+  },
+  "units": [
+    {
+      "name": "exchange_items",
+      "chip": "P1",
+      "origin": 3011620,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/exchange_items.s"
+      ],
+      "externals": {
+        "FREE_EXCHANGE": 2099990
+      },
+      "sections": [
+        [
+          0,
+          294,
+          6157348
+        ]
+      ],
+      "size": 294,
+      "sha256": "6d80545a814c8472ad6417613a26b5319c000874f96c3b37aa3c21fc8ae6016a"
+    },
+    {
+      "name": "particles_bank1",
+      "chip": "P1",
+      "origin": 3131968,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/particles_bank1.s"
+      ],
+      "externals": {
+        "ANGLES_REFLECTIONS": 3134186,
+        "BROKEN_LEAD": 3077408,
+        "INDEX_REFLECTIONS": 3136946,
+        "LINES_REFLECTIONS": 3143458,
+        "MASKS_REFLECTIONS": 3137138,
+        "STRIDE_LEAD": 62,
+        "POSITIONS_REFLECTIONS": 3132386,
+        "RANK_LEAD": 2728,
+        "TINT_CUBES": 243
+      },
+      "sections": [
+        [
+          0,
+          418,
+          3131968
+        ]
+      ],
+      "size": 418,
+      "sha256": "e38cca71660828d589aaacba13ef6cdd660e033458981d2e5fe47fdb7d249388"
+    },
+    {
+      "name": "particles_bank2",
+      "chip": "P1",
+      "origin": 3131968,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/particles_bank2.s"
+      ],
+      "externals": {
+        "ANGLES_REFLECTIONS": 3134186,
+        "BROKEN_LEAD": 3077408,
+        "INDEX_REFLECTIONS": 3136946,
+        "LINES_REFLECTIONS": 3143739,
+        "MASKS_REFLECTIONS": 3137150,
+        "STRIDE_LEAD": 62,
+        "POSITIONS_REFLECTIONS": 3132386,
+        "RANK_LEAD": 2728,
+        "TINT_CUBES": 243
+      },
+      "sections": [
+        [
+          0,
+          418,
+          4180544
+        ]
+      ],
+      "size": 418,
+      "sha256": "a70157376e3bd4902631511872b50d665c099533f0e9dbdda8a86155190425f9"
+    },
+    {
+      "name": "core",
+      "chip": "P1",
+      "origin": 0,
+      "short_branches": true,
+      "files": [
+        "src/m68k/core/game.s",
+        "src/m68k/core/laser.s",
+        "src/m68k/core/blocks.s",
+        "src/m68k/core/versus.s",
+        "src/m68k/core/effects.s",
+        "src/m68k/core/fragments.s",
+        "src/m68k/core/lighting.s",
+        "src/m68k/core/gauges.s",
+        "src/m68k/core/counters.s",
+        "src/m68k/core/projection.s",
+        "src/m68k/core/shotgun.s",
+        "src/m68k/core/rotation.s",
+        "src/m68k/core/negative.s",
+        "src/m68k/core/xray.s",
+        "src/m68k/core/exchange.s",
+        "src/m68k/core/free_fall.s",
+        "src/m68k/core/field_shift.s",
+        "src/m68k/core/fireworks.s",
+        "src/m68k/core/flight.s",
+        "src/m68k/core/cabinet.s",
+        "src/m68k/core/options.s",
+        "src/m68k/core/console.s",
+        "src/m68k/core/system.s",
+        "src/m68k/core/prompts.s",
+        "src/m68k/core/projection_end.s"
+      ],
+      "externals": {
+        "ADDRESSES_EXCHANGE": 2099350,
+        "AGES_BRIGHT": 19,
+        "AGES_LEAD": 44,
+        "ANIMATION": 3140308,
+        "ANIM_BRAVO": 2886630,
+        "PREVIEW_RIGHT": 127576,
+        "PREVIEW_LEFT": 127408,
+        "PREVIEW_LEAD": 1041768,
+        "PREVIEW_SOLO": 127240,
+        "SILVER": 66682,
+        "SILVER_CHARGE1": 2097152,
+        "SILVER_CHARGE2": 2097760,
+        "BASEPAL": 65690,
+        "BEVELS": 1011916,
+        "BITS": 88082,
+        "BLUE_MVS": 2752764,
+        "EDGES_LEAD": 1045144,
+        "FRAMES": 720268,
+        "FRAMES_LEAD": 1042840,
+        "SQUARE_X": 2754812,
+        "SQUARE_Y": 2775292,
+        "CELL_STACK": 2743996,
+        "BROKEN_LEAD": 3077408,
+        "ASH": 180,
+        "CFG_ARE": 1051406,
+        "CFG_ARR": 1051404,
+        "CFG_ATTACK": 1051411,
+        "CFG_BG": 1051419,
+        "CFG_BIG": 1051407,
+        "CFG_DAS": 1051403,
+        "CFG_EXTRA": 1051401,
+        "CFG_FX": 1051417,
+        "CFG_GAUGE": 1051395,
+        "CFG_GHOST": 1051398,
+        "CFG_GRAV": 1051396,
+        "CFG_GREY": 1051409,
+        "CFG_H1": 1051412,
+        "CFG_H2": 1051413,
+        "CFG_HALO": 1051420,
+        "CFG_HIDE": 1051408,
+        "CFG_ITEMS": 1051394,
+        "CFG_LEVEL": 1051397,
+        "CFG_LOCK": 1051405,
+        "CFG_MODE": 1051392,
+        "CFG_MONO": 1051400,
+        "CFG_MUSIC": 1051416,
+        "CFG_PROFILE": 1051402,
+        "CFG_RANK": 1051421,
+        "CFG_REPLAY": 1051415,
+        "CFG_ROUNDS": 1051393,
+        "CFG_SEQ": 1051414,
+        "CFG_TRAIN": 1051410,
+        "CFG_VOICE": 1051418,
+        "CFG_WEIGHT": 1051422,
+        "DIGIT": 2557,
+        "TIMER_X": 66734,
+        "CODEG": 83550,
+        "CODE_CHARGES": 3138130,
+        "CODE_FACES": 3131968,
+        "CODE_GAUGES": 2879462,
+        "CODE_MUTATIONS": 3139904,
+        "CODE_WAVE": 2301376,
+        "CODE_RAIN": 3144336,
+        "OUTLINES_DEL1": 2441514,
+        "OUTLINES_DEL2": 2448234,
+        "COORD_RIGHT": 719368,
+        "COORD_LEFT": 718468,
+        "COORD_LEAD": 1042440,
+        "COORD_SOLO": 717568,
+        "COLORS_PROJ": 1024344,
+        "CUTS": 2334144,
+        "HOLLOW_NEGA1": 3102190,
+        "HOLLOW_NEGA2": 3121476,
+        "HOLLOW_XRAY1": 3135962,
+        "HOLLOW_XRAY2": 3144246,
+        "CUBES_RIGHT": 946316,
+        "CUBES_LEFT": 880716,
+        "CUBES_SOLO": 815116,
+        "BEGIN_EDGE": 384,
+        "DETAILS": 66202,
+        "BACK_PROJ": 1024664,
+        "BADGES": 1008,
+        "STAGES_EXCHANGE": 3011540,
+        "STATES_SHOT": 162816,
+        "STATES_CROSSHAIR": 1018176,
+        "SPAN": 4224,
+        "FAMILIES": 2655946,
+        "CLOSE_EXCHANGE": 2099132,
+        "FADE_SILVER1": 2440298,
+        "FADE_SILVER2": 2440906,
+        "FADE_BLUE1": 2434666,
+        "FADE_BLUE2": 2437482,
+        "FADE_NEGA1": 3122276,
+        "FADE_NEGA2": 3125492,
+        "FADE_GREEN1": 3124724,
+        "FADE_GREEN2": 3127940,
+        "GIANT": 83850,
+        "GRAV": 85002,
+        "GRID_RIGHT": 719468,
+        "GRID_LEFT": 718568,
+        "GRID_LEAD": 1038568,
+        "GRID_SOLO": 717668,
+        "GRAY_DEL": 2454954,
+        "IMPACTS_TILES": 180600,
+        "INTENSITIES1": 2681844,
+        "INTENSITIES2": 2681930,
+        "INVITATIONS": 940,
+        "ISSUE_0": 2454970,
+        "ISSUE_1": 2455002,
+        "LIGHTS": 2344586,
+        "LABELS": 2088,
+        "LINKS": 2344540,
+        "GLOW": 2346826,
+        "MARKS1": 110264,
+        "MARKS2": 113456,
+        "MG_REDUCED": 116648,
+        "MOVING1": 93090,
+        "MOVING2": 93482,
+        "MOVING_PAL": 89954,
+        "WALLS": 87074,
+        "COUNT_BACKDROP": 48,
+        "COUNT_GAUGES": 8,
+        "COUNT_LINKS": 23,
+        "NEXT_OR": 93874,
+        "SHADES": 117448,
+        "SHADES_OBJ": 94760,
+        "WAVE1": 2101376,
+        "WAVE2": 2198528,
+        "WAVE_STACK": 2682102,
+        "OPTIONS": 196608,
+        "OP_CONF": 1051392,
+        "OP_DATA": 225280,
+        "OP_MENU": 1051440,
+        "OP_SAVE": 1051136,
+        "OP_SIZE": 192,
+        "OR20G": 66708,
+        "OPEN_EXCHANGE": 2097602,
+        "PAL0": 66750,
+        "PAL1": 72350,
+        "PAL2": 77950,
+        "STEPS": 2682016,
+        "PAL_ACTIVE1": 4198306,
+        "PAL_ACTIVE2": 4198338,
+        "PAL_NEXT1": 4197986,
+        "PAL_NEXT2": 4198082,
+        "PAL_OBJ2": 4195858,
+        "PAL_OBJ3": 4198578,
+        "PAL_OBJ4": 4198674,
+        "PAL_OBJ5": 4198706,
+        "PAL_OBJ6": 4198802,
+        "PAL_OBJ7": 4195762,
+        "PAL_OBJ8": 4198290,
+        "PAL_SHADOW1": 4198434,
+        "PAL_SHADOW2": 4198466,
+        "STRIDE_LIGHT": 2208,
+        "STRIDE_STACK": 2691,
+        "STRIDE_LEAD": 62,
+        "STRIDE_RADIUS": 258,
+        "STRIDE_TINT_WAVE": 736,
+        "WEIGHT": 88154,
+        "POSES": 83562,
+        "POSES_FIELDS": 2856120,
+        "POSES_FALL": 2434634,
+        "POSES_HALF1": 2598660,
+        "POSES_HALF2": 2847160,
+        "POSITION_SHOT": 1015132,
+        "PRESS1": 1026388,
+        "PRESS2": 1029900,
+        "NEXT": 1440,
+        "PROFILES_SHOT": 170616,
+        "PROFILE_RADIUS": 2795772,
+        "PULSE": 102376,
+        "RAMP1": 720428,
+        "RAMP2": 767772,
+        "RANK_LEAD": 2728,
+        "RAYS": 2820348,
+        "RECO": 65536,
+        "RED_MVS": 2745596,
+        "THRESHOLDS": 87002,
+        "THRESHOLD_HALF": 58,
+        "SIGNAL_LAUNCH": 988,
+        "SOURCES_WAVE": 2681808,
+        "SPIN1": 1024888,
+        "SPIN2": 1028400,
+        "TINT_CUBES": 243,
+        "TICKETS": 87778,
+        "TITLE_PIECE": 841,
+        "TONES_FRAME": 1012444,
+        "TONES_HALF": 2598116,
+        "TONES_IMPACTS": 178552,
+        "TONES_NEGA1": 3086124,
+        "TONES_NEGA2": 3102990,
+        "TONES_XRAY1": 3128708,
+        "TONES_XRAY2": 3136762,
+        "STROKES": 2112,
+        "STROKES_SHOT": 2826282,
+        "STROKES_CROSSHAIR": 1015212,
+        "CROSSBARS_EXCHANGE": 2097152,
+        "VALUES": 2118,
+        "VERDICTS": 2455034,
+        "GREEN": 1024336,
+        "GREEN_MVS": 2750716,
+        "EMPTY_WAVE": 2097152,
+        "FLIGHTS_LEAD": 3022848,
+        "record_icon": 3011620,
+        "reserve_icons": 3011720,
+        "tones_icons": 3011848
+      },
+      "sections": [
+        [
+          0,
+          33342,
+          0
+        ],
+        [
+          197888,
+          207436,
+          197888
+        ],
+        [
+          1046048,
+          1047308,
+          1046048
+        ]
+      ],
+      "size": 1047308,
+      "sha256": "a4905d76bf2c3c020f576d24dc4ccfb6e0186311234241ca55f05075f236b256"
+    },
+    {
+      "name": "grade",
+      "chip": "P1",
+      "origin": 2998272,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/grade.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "AGE_GRADE": 1049040,
+        "AURAS": 43197,
+        "BLOCKS2": 102,
+        "DATES_GRADE": 2999168,
+        "END_TONES": 361472,
+        "REGISTERED": 1048873,
+        "POSE_REFLECTION": 1049042,
+        "PROJ2": 255,
+        "REFLECTIONS_INKS": 425986,
+        "REFLECTIONS_END": 396288,
+        "REFLECTIONS_BACKGROUND": 353536,
+        "REFLECTIONS_INDICES": 3002880,
+        "REFLECTIONS_OR": 400128,
+        "REFLECTIONS_STRIDE": 425984,
+        "REFLECTIONS_CONTINUE": 3018240,
+        "REFLECTIONS_TILES": 47228,
+        "REFLECTIONS_XY": 398848,
+        "TONES_GRADE": 2999296,
+        "TILES_REFLECTION": 1049044,
+        "TWENTY": 1048844,
+        "op_grade_glow": 203022,
+        "op_grade_section": 203012
+      },
+      "sections": [
+        [
+          0,
+          670,
+          4046848
+        ]
+      ],
+      "size": 670,
+      "sha256": "1c6a1af9ac85f58088fca3f1edc1caa1cd1bff0d77cd71c5f0c0fb349145e54f"
+    },
+    {
+      "name": "gauge_reflections",
+      "chip": "P1",
+      "origin": 2879462,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/gauge_reflections.s"
+      ],
+      "externals": {
+        "AXIS_RIGHT": 1069884,
+        "AXIS_WAVE": 1069870,
+        "BLUE_MVS": 2752764,
+        "DIST1": 1069824,
+        "LIGHT": 1048948,
+        "RED_MVS": 2745596,
+        "GREEN_MVS": 2750716,
+        "point_gauge_1": 18952,
+        "point_gauge_2": 19006
+      },
+      "sections": [
+        [
+          0,
+          5930,
+          1830886
+        ]
+      ],
+      "size": 5930,
+      "sha256": "1ee145cfc3c7f00c64e7e7ebe14d49f7ab224dcefa50b8c27a87713410fbe335"
+    },
+    {
+      "name": "bravo",
+      "chip": "P1",
+      "origin": 2886630,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/bravo.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "BRAVO1": 1049008,
+        "BRAVO2": 1049010,
+        "BRAVO_OR": 1051467,
+        "DATA": 3932162,
+        "FIRE_BRAVO": 2844902,
+        "FINISH": 1048866,
+        "INC": 3932164,
+        "REGISTERED": 1048873,
+        "BADGE_BRAVO": 2844674,
+        "J1": 1049088,
+        "LETTERS_BRAVO": 2844742,
+        "LV": 18,
+        "MOVING_PAL": 89954,
+        "COUNT_BRAVO": 1049012,
+        "SHADES_BRAVO": 2873702,
+        "OR_BRAVO": 2844710,
+        "PLAYERS": 1048842,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "P_OVERRUN": 1087818,
+        "TWENTY": 1048844,
+        "VALUES": 2118,
+        "decimal_solo": 23624,
+        "shard_solo": 7212,
+        "burst_solo": 33236
+      },
+      "sections": [
+        [
+          0,
+          922,
+          1838054
+        ]
+      ],
+      "size": 922,
+      "sha256": "f66de390698ba23c0f78ca1198096ce39d1f2cbc044401ab94a4b646871b6c7c"
+    },
+    {
+      "name": "attract",
+      "chip": "P1",
+      "origin": 3140308,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/attract.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "WITH_PIECE": 1048962,
+        "BLOCKS2": 102,
+        "CHANNEL_DEMO": 3088780,
+        "CELLS_DEMO": 3022568,
+        "COLUMNS_CONTROLLER": 3022534,
+        "DATA": 3932162,
+        "END_SCORES": 3128556,
+        "FADES_DEMO": 3136748,
+        "FADE_CURRENT": 1048966,
+        "FADE_CREDIT": 3140186,
+        "INC": 3932164,
+        "LIGHT_SCORES": 3096556,
+        "PLAN_ARIKA": 3055762,
+        "PLAN_AUTHORS": 3083308,
+        "PLAN_CAPCOM": 3056476,
+        "PLAN_PROGRESS": 3022984,
+        "PLAN_SCORES": 3041878,
+        "PLAN_TITLE": 3067716,
+        "POSES_BASES": 2892960,
+        "POSES_S3": 2923066,
+        "POSES_SCORES": 3008500,
+        "POSES_FLOOR": 2903822,
+        "POSES_HOLE": 2913688,
+        "POSE_CURRENT": 1048970,
+        "PREPARE_RANKS": 3120556,
+        "REFLECTIONS_CONTROLLER": 3019014,
+        "TITLE_VISIBLE": 1048964,
+        "TURN": 1048960,
+        "shown_menu": 204692,
+        "screen_port": 207132,
+        "op_coin": 199166,
+        "render_slot": 207052,
+        "rhythm_demo": 206936
+      },
+      "sections": [
+        [
+          0,
+          1506,
+          2091732
+        ]
+      ],
+      "size": 1506,
+      "sha256": "468cd3452a9fdc71744510aff3175a120fc9d1bd2fe700a469ab8dc858b60ce0"
+    },
+    {
+      "name": "sound",
+      "chip": "P1",
+      "origin": 3141888,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/sound.s"
+      ],
+      "externals": {
+        "AGE_GRADE": 1049040,
+        "WITH_PIECE": 1048962,
+        "CABINET": 1048872,
+        "CFG_DEMO": 1051399,
+        "COUNTIN": 1048846,
+        "DEFER": 104,
+        "DURATION": 84,
+        "SHARDS1": 1064960,
+        "EDGE": 1048856,
+        "FINISH": 1048866,
+        "END_AGE": 1049048,
+        "END_AFTER": 1048684,
+        "END_BUTTONS": 1049070,
+        "END_COLORS": 1048744,
+        "END_COUNTDOWN": 1049054,
+        "END_SHARD": 1048676,
+        "END_ROCKETS": 1048672,
+        "END_GM": 1049052,
+        "END_DRAW": 1048680,
+        "FOE": 94,
+        "FRAME": 1048832,
+        "FULL": 100,
+        "FXHEIGHT": 92,
+        "REGISTERED": 1048873,
+        "J1": 1049088,
+        "LV": 18,
+        "MARK": 66,
+        "MG_FIRST": 1048692,
+        "COUNT": 34,
+        "NX": 10,
+        "PAUSE_S9": 1049086,
+        "PLAYERS": 1048842,
+        "POSE_REFLECTION": 1049042,
+        "P_OVERRUN": 1087818,
+        "P_TONE": 1087820,
+        "RNGFX": 1048928,
+        "ROW": 128,
+        "SO_CLICK": 1049030,
+        "SO_RANDOM": 1049024,
+        "SO_TOP": 1049020,
+        "SO_INDEX": 1049016,
+        "SO_COIN": 1048740,
+        "SO_MUSIC": 1049019,
+        "SO_CONTINUE": 1049022,
+        "TURN": 1048960,
+        "USED": 64,
+        "assign_pair": 32928,
+        "dates_sound": 1047360,
+        "generate": 7928,
+        "coin_bios": 207250,
+        "orders_sound": 1048146,
+        "firecrackers_win": 32904,
+        "sound": 2938,
+        "empty_pairs": 32912
+      },
+      "sections": [
+        [
+          0,
+          2758,
+          2093312
+        ]
+      ],
+      "size": 2758,
+      "sha256": "6565d6af632d27908e9ad6e57287ba6322b0f6ed3304c8013f747325162feef2"
+    },
+    {
+      "name": "mutations",
+      "chip": "P1",
+      "origin": 3139904,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/mutations.s"
+      ],
+      "externals": {
+        "ACTIVE": 62,
+        "ADDR": 3932160,
+        "ANIM": 102,
+        "STRIPS_PAIRS": 3082860,
+        "BLOCKS1": 77,
+        "BLOCKS2": 102,
+        "BROKEN1": 1073664,
+        "BROKEN2": 1073920,
+        "LAYERS_PAIRS": 3083020,
+        "DATA": 3932162,
+        "DURATION": 84,
+        "ELAPSED": 1048900,
+        "INKS_PAIRS": 2866488,
+        "END_NEGA": 126,
+        "FLASH": 114,
+        "FXDATA": 90,
+        "FXHEIGHT": 92,
+        "TOP_RAIN1": 3125632,
+        "TOP_RAIN2": 3132768,
+        "INC": 3932164,
+        "J1": 1049088,
+        "J2": 1050112,
+        "LATERAL_RAIN": 332,
+        "LETTERS_RAIN": 3125616,
+        "MARK": 66,
+        "PATTERN_RESUME": 3123600,
+        "MORPH_NEXT1": 3125712,
+        "MORPH_NEXT2": 3132848,
+        "NEXT_GRAY1": 3125628,
+        "NEXT_GRAY2": 3125628,
+        "NEXT_OR": 93874,
+        "PAIR_SHARD": 2868622,
+        "PAIR_TINTS": 2866732,
+        "PAL_NEXT1": 4197986,
+        "PAL_NEXT2": 4198082,
+        "STRIDE_SHARD": 30,
+        "STRIDE_TINT": 270,
+        "PH": 0,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "RELIEF_STABLE": 8992,
+        "RESERVED": 78,
+        "RNGFX": 1048928,
+        "ROW": 128,
+        "SPECIAL": 82,
+        "TONE_NEXT": 1020,
+        "TONE_SHADOW": 1022,
+        "TONE_PIECE": 50,
+        "PATHS": 2856888,
+        "TWENTY": 1048844,
+        "USED": 64,
+        "GLASS_RAIN1": 3125880,
+        "GLASS_RAIN2": 3133016,
+        "VIEW": 112,
+        "XX": 4,
+        "YY": 6,
+        "generate": 7928,
+        "render_fall": 31130
+      },
+      "sections": [
+        [
+          0,
+          2746,
+          7334208
+        ]
+      ],
+      "size": 2746,
+      "sha256": "824a598a9d8febc54944d150e01739c604341e8b7f842e83331d196d6fab2069"
+    },
+    {
+      "name": "rain",
+      "chip": "P1",
+      "origin": 3144336,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/rain.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "DATA": 3932162,
+        "FLASH": 114,
+        "BACKGROUND_RAIN1": 3011914,
+        "BACKGROUND_RAIN2": 3036386,
+        "GAIN_RAIN": 3060858,
+        "GRAINS": 3144252,
+        "INC": 3932164,
+        "LUT_RAIN": 3104988,
+        "NX": 10,
+        "PALETTES_RAIN": 3136972,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "RESERVED": 78,
+        "SILHOUETTES1": 3027314,
+        "SILHOUETTES2": 3051786,
+        "TONE_NEXT": 1020,
+        "VIEW": 112,
+        "render_fall": 31130
+      },
+      "sections": [
+        [
+          0,
+          826,
+          6290064
+        ]
+      ],
+      "size": 826,
+      "sha256": "987d669d1ffd225d07bb636025387af1c73b7f8c661cecb9059762660b69e3e2"
+    },
+    {
+      "name": "charges",
+      "chip": "P1",
+      "origin": 3138130,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/charges.s"
+      ],
+      "externals": {
+        "STEEL_NEXT1": 2098368,
+        "STEEL_NEXT2": 2098976,
+        "ACTIVE": 62,
+        "ADDR": 3932160,
+        "AGES_LEAD": 44,
+        "BLOCKS1": 77,
+        "CHARGES_RED": 2889772,
+        "CUBES_SPIRAL": 3130926,
+        "DATA": 3932162,
+        "DOUBLE_NEXT1": 2098536,
+        "DOUBLE_NEXT2": 2099144,
+        "ENTRIES": 2114844,
+        "INPUT_PIECE1": 2115012,
+        "INPUT_PIECE2": 2115492,
+        "FACES_ROLL": 3131090,
+        "FLASH": 114,
+        "INC": 3932164,
+        "METAL_RESERVE1": 2107086,
+        "METAL_RESERVE2": 2114816,
+        "NX": 10,
+        "PAL_ACTIVE1": 4198306,
+        "PAL_ACTIVE2": 4198338,
+        "PAL_NEXT1": 4197986,
+        "PAL_NEXT2": 4198082,
+        "PH": 0,
+        "PI": 2,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "RANK_LEAD": 2728,
+        "REFLECTIONS_RED": 2129412,
+        "RT": 8,
+        "SPECIAL": 82,
+        "SPIRAL": 3124978,
+        "TINTS_RED": 2115972,
+        "TWENTY": 1048844,
+        "VIEW": 112,
+        "XX": 4,
+        "YY": 6,
+        "preview_without_item": 12280,
+        "display_face": 10242,
+        "place_double": 12362,
+        "render_fall": 31130
+      },
+      "sections": [
+        [
+          0,
+          1902,
+          8381010
+        ]
+      ],
+      "size": 1902,
+      "sha256": "63eccef68577709299217dd56f31ecb2e2e12ef2c0fce5b2ce12f99a84c24b29"
+    },
+    {
+      "name": "icons",
+      "chip": "P1",
+      "origin": 401408,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/icons.s"
+      ],
+      "externals": {
+        "INDICES_ICON": 146176,
+        "PARITIES": 405504,
+        "ROW": 128
+      },
+      "sections": [
+        [
+          0,
+          160,
+          401408
+        ]
+      ],
+      "size": 160,
+      "sha256": "a664131842e787ef8f962360f54df07b613e696bc51de8e173fb71af409da50a"
+    },
+    {
+      "name": "projected_rows",
+      "chip": "P1",
+      "origin": 353328,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/projected_rows.s"
+      ],
+      "externals": {
+        "PH": 0,
+        "ROW": 128,
+        "VIEW": 112,
+        "extend_occupancy": 401478,
+        "occupancy_linear": 401448
+      },
+      "sections": [
+        [
+          0,
+          204,
+          353328
+        ]
+      ],
+      "size": 204,
+      "sha256": "55882c368f441b8d67c7d09057296f0e71c0a5bacfd9f7bdfcc26815f4fe8966"
+    },
+    {
+      "name": "xray_rows",
+      "chip": "P1",
+      "origin": 282624,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/xray_rows.s"
+      ],
+      "externals": {
+        "MARK": 66,
+        "ROW": 128,
+        "occupancy_visible": 401528,
+        "xray_pattern": 29238
+      },
+      "sections": [
+        [
+          0,
+          1520,
+          282624
+        ]
+      ],
+      "size": 1520,
+      "sha256": "d1ed4fb4dad3271db35aa155b5ca31deacc3c4a1eefeeb450ec5b8eeae99ccd5"
+    },
+    {
+      "name": "linear_rows",
+      "chip": "P1",
+      "origin": 409600,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/linear_rows.s"
+      ],
+      "externals": {
+        "ROW": 128,
+        "cell_complete": 13484,
+        "nega_address": 28524,
+        "occupancy_linear": 401448,
+        "relief_used": 28206
+      },
+      "sections": [
+        [
+          0,
+          3980,
+          409600
+        ]
+      ],
+      "size": 3980,
+      "sha256": "2466716ac823ae53a31a4faae8cce5ba79015207fb4a2517e44fe243b2acad6d"
+    },
+    {
+      "name": "background",
+      "chip": "P1",
+      "origin": 290816,
+      "short_branches": false,
+      "files": [
+        "src/m68k/modules/background.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "DATA": 3932162,
+        "BACKDROP": 21,
+        "BACKDROP_ACTIVE": 1049046,
+        "INC": 3932164,
+        "COUNT_BACKDROP": 48,
+        "OR20G": 66708,
+        "PALETTES_BACKGROUNDS": 291840,
+        "op_section": 202988
+      },
+      "sections": [
+        [
+          0,
+          164,
+          290816
+        ]
+      ],
+      "size": 164,
+      "sha256": "9453d58e9142cfc321fc587fd8a68403813236923bced247e1aa2717a18ecf5b"
+    },
+    {
+      "name": "ending",
+      "chip": "P1",
+      "origin": 350208,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/ending.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "BASEPAL": 65690,
+        "BLOCKS1": 77,
+        "CHECK": 44,
+        "DATA": 3932162,
+        "BACKDROP": 21,
+        "FINISH": 1048866,
+        "END_ACTIVE": 1048686,
+        "END_AGE": 1049048,
+        "END_ANIM_FIRE": 372480,
+        "END_EDGES": 365824,
+        "END_MASKS": 362688,
+        "END_CONDITIONS": 1049050,
+        "END_COLORS": 1048744,
+        "END_COUNTDOWN": 1049054,
+        "END_SHARD": 1048676,
+        "END_FADE": 362752,
+        "END_ROCKETS": 1048672,
+        "END_GM": 1049052,
+        "END_GRADE": 2140,
+        "END_INITIALS": 1049066,
+        "END_LINES": 366080,
+        "END_MENU": 1049064,
+        "END_PALETTE": 368640,
+        "END_PALETTE_FIRE": 368768,
+        "END_SERIES": 1049056,
+        "END_OUTPUT": 372352,
+        "END_OUTPUT_FIRE": 415744,
+        "END_TIME": 1049060,
+        "FRAC": 1048860,
+        "INC": 3932164,
+        "KEY": 30,
+        "LV": 18,
+        "MINUTES": 1048864,
+        "COUNT": 34,
+        "NEW": 31,
+        "PAUSE_S9": 1049086,
+        "PH": 0,
+        "PROJ2": 255,
+        "PTS": 22,
+        "RECORDS": 1048592,
+        "SECONDS": 1048862,
+        "SO_CLICK": 1049030,
+        "SO_GRADE": 1049034,
+        "SO_TOP": 1049020,
+        "WAIT": 16,
+        "banner": 1046048,
+        "gray": 8060,
+        "logic": 3928,
+        "op_named": 202230,
+        "op_rank": 202066,
+        "op_today": 202176,
+        "seal_records": 198516,
+        "sound": 2938,
+        "time": 7140
+      },
+      "sections": [
+        [
+          0,
+          3032,
+          350208
+        ]
+      ],
+      "size": 3032,
+      "sha256": "59b88cca6bc03e0c7c5c4c4682cd225e2eca3b0d0873b4c961eafb5dfa81ad37"
+    },
+    {
+      "name": "flashes",
+      "chip": "P1",
+      "origin": 3022080,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/flashes.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "COUNTIN": 1048846,
+        "DATA": 3932162,
+        "INC": 3932164,
+        "MG_FLASH_EDGE": 3145504,
+        "MG_FLASH_TONES": 3144960,
+        "MG_END_GO_BANK": 96,
+        "MG_GO_BANK": 80,
+        "MG_GO_ZOOM": 349824,
+        "MOVING1": 93090,
+        "MOVING2": 93482,
+        "MOVING_PAL": 89954,
+        "PROJ1": 143,
+        "PROJ2": 255
+      },
+      "sections": [
+        [
+          0,
+          358,
+          4070656
+        ]
+      ],
+      "size": 358,
+      "sha256": "830096465499bbc5e61726116d2f529095b9f3751819c0db639be4c908493745"
+    },
+    {
+      "name": "winner",
+      "chip": "P1",
+      "origin": 400368,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/winner.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "BLOCKS1": 77,
+        "BLOCKS2": 102,
+        "COORD_RIGHT": 719368,
+        "COORD_LEFT": 718468,
+        "INC": 3932164,
+        "MG_FIRE": 1048704,
+        "MG_RAYS_TONES": 291712,
+        "MG_REFLECTIONS": 717248,
+        "MG_CONTINUE": 1048694,
+        "PH": 0,
+        "PROJ2": 255,
+        "SESSION": 1048870,
+        "VIEW": 112,
+        "selection_grid": 12442,
+        "verdict_backdrop": 1047212
+      },
+      "sections": [
+        [
+          0,
+          1032,
+          400368
+        ]
+      ],
+      "size": 1032,
+      "sha256": "855e967faa0f8e15daca892a4a3c8900548e5651fa514b0e7881e5a2cca1560c"
+    },
+    {
+      "name": "round",
+      "chip": "P1",
+      "origin": 413600,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/round.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "BASEPAL": 65690,
+        "BLOCKS1": 77,
+        "BLOCKS2": 102,
+        "CABINET": 1048872,
+        "COUNTIN": 1048846,
+        "DATA": 3932162,
+        "BACKDROP": 21,
+        "EDGE": 1048856,
+        "IN_GAME": 1113526,
+        "FINISH": 1048866,
+        "END_PALETTE": 368640,
+        "FRAME": 1048832,
+        "INC": 3932164,
+        "REGISTERED": 1048873,
+        "J1": 1049088,
+        "J2": 1050112,
+        "MG_ADDRESSES_BARE": 3145472,
+        "MG_SHOWN": 1048736,
+        "MG_AGE": 1048738,
+        "MG_WAITING": 1048696,
+        "MG_BUTTON": 1048732,
+        "MG_COUNT": 3140096,
+        "MG_CURVE": 425584,
+        "MG_FLASH": 3022080,
+        "MG_FIRE": 1048704,
+        "MG_BACKGROUND_BARE": 3144704,
+        "MG_SEED": 1048690,
+        "MG_INDEX": 3142656,
+        "MG_JOIN": 1048742,
+        "MG_LIGHTS": 2994176,
+        "MG_LUT": 1094528,
+        "MG_COUNT_BACKGROUND": 117,
+        "MG_COUNT_INDEX": 165,
+        "MG_NUMBER": 3140104,
+        "MG_BARE": 65445,
+        "MG_TIE": 1048702,
+        "MG_LOSER": 1048700,
+        "MG_FIRST": 1048692,
+        "MG_RESUME": 1048734,
+        "MG_RESULT": 3140100,
+        "MG_VOLLEY": 1048730,
+        "MG_CONTINUE": 1048694,
+        "MG_TICK": 1048688,
+        "MG_SHOT": 1048728,
+        "MG_TONE_LETTERS": 3145584,
+        "MG_WINS": 1048698,
+        "MG_FLIGHT": 289600,
+        "MOVING_PAL": 89954,
+        "ORIGIN_INVITE": 1048876,
+        "PAL1": 72350,
+        "PAL2": 77950,
+        "PH": 0,
+        "PLAYERS": 1048842,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "RNGFX": 1048928,
+        "SESSION": 1048870,
+        "SO_RANDOM": 1049024,
+        "TINT_CUBES": 243,
+        "TONE_DUEL": 245,
+        "assign_pair": 32928,
+        "bravo_palette": 2887244,
+        "switch_plan": 25462,
+        "count_piece": 17574,
+        "launch_solo": 1046322,
+        "badge": 22844,
+        "generate": 7928,
+        "sliding_background": 7412,
+        "sliding_solo": 7316,
+        "random_challenge": 7686,
+        "hud": 22986,
+        "index": 7966,
+        "gauges": 21994,
+        "pair_with_level": 3143364,
+        "firecrackers_win": 32904,
+        "place_timer": 6322,
+        "preparation": 3218,
+        "refresh_moving": 11272,
+        "restore_duel": 7490,
+        "volley_first_plan": 401158,
+        "selection_grid": 12442,
+        "verdict_reset": 1046786,
+        "empty_pairs": 32912
+      },
+      "sections": [
+        [
+          0,
+          2140,
+          413600
+        ]
+      ],
+      "size": 2140,
+      "sha256": "557fcbf3c3f6a958f8711030d10a2a79a9204eeab159caa7c3fdd9c732039ca9"
+    },
+    {
+      "name": "transfer",
+      "chip": "P1",
+      "origin": 289600,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/transfer.s"
+      ],
+      "externals": {
+        "DATA": 3932162,
+        "INC": 3932164,
+        "MG_FIRE": 1048704,
+        "MG_LEFT_A": 3145046,
+        "MG_LEFT_B": 3145162,
+        "MG_FRAME": 3140096,
+        "MG_LUT": 1094528,
+        "MG_LOSER": 1048700,
+        "MG_TRANSITION": 3140108,
+        "SESSION": 1048870
+      },
+      "sections": [
+        [
+          0,
+          188,
+          289600
+        ]
+      ],
+      "size": 188,
+      "sha256": "b922f0f751a468c123100ba50f1f0d304f21af885be912780fd2d5df27ac688c"
+    },
+    {
+      "name": "sidebar",
+      "chip": "P1",
+      "origin": 287872,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/sidebar.s"
+      ],
+      "externals": {
+        "BLOCKS2": 102,
+        "MG_FLANKS": 365896,
+        "MG_TONE_BACK": 425952,
+        "SESSION": 1048870
+      },
+      "sections": [
+        [
+          0,
+          102,
+          287872
+        ]
+      ],
+      "size": 102,
+      "sha256": "179f98d043c29559b6c67a99d9ab399a85fc84239e0979cb3a5a0cd87c1f7d15"
+    },
+    {
+      "name": "border",
+      "chip": "P1",
+      "origin": 405376,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/border.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "BLOCKS2": 102,
+        "MG_SLICE": 65535,
+        "MG_SLICE_BANK": 16
+      },
+      "sections": [
+        [
+          0,
+          62,
+          405376
+        ]
+      ],
+      "size": 62,
+      "sha256": "276a58e65f7394620f7126287afa515239dae768d827d7f3f2537f37c11d8257"
+    },
+    {
+      "name": "shrink",
+      "chip": "P1",
+      "origin": 116648,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/shrink.s"
+      ],
+      "externals": {
+        "ACTIVE": 62,
+        "ADDR": 3932160,
+        "FINISH": 1048866,
+        "END_PATIENCE": 2170,
+        "INC": 3932164,
+        "J1": 1049088,
+        "J2": 1050112,
+        "MG_FIRE": 1048704,
+        "MG_LIMIT": 1048792,
+        "MG_LOSER": 1048700,
+        "MG_TICK": 1048688,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "SESSION": 1048870,
+        "VIEW": 112,
+        "banner": 1046048,
+        "hide_grid": 13764,
+        "switch_plan": 25462,
+        "pick_projection": 24250,
+        "volley_well": 400494
+      },
+      "sections": [
+        [
+          0,
+          792,
+          116648
+        ]
+      ],
+      "size": 792,
+      "sha256": "28169ddb8e69781647c229fad59e06a93b68f23eef7a78add2b6d6797c1a8d81"
+    },
+    {
+      "name": "announcements",
+      "chip": "P1",
+      "origin": 3140096,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/announcements.s"
+      ],
+      "externals": {
+        "ADDR": 3932160,
+        "BAR1": 135,
+        "BLOCKS1": 77,
+        "BLOCKS2": 102,
+        "COUNTIN": 1048846,
+        "DATA": 3932162,
+        "BACKDROP": 21,
+        "END_PALETTE": 368640,
+        "FRAC": 1048860,
+        "INC": 3932164,
+        "J1": 1049088,
+        "J2": 1050112,
+        "MG_SHOWN": 1048736,
+        "MG_AGE": 1048738,
+        "MG_WAITING": 1048696,
+        "MG_TOGGLE": 3144624,
+        "MG_BORDER": 405376,
+        "MG_SQUARE": 65534,
+        "MG_SQUARE_BANK": 16,
+        "MG_SIDE": 287872,
+        "MG_CHALLENGE": 65508,
+        "MG_CHALLENGE_BANK": 16,
+        "MG_DIRECTIONS": 403088,
+        "MG_SPARKS": 425632,
+        "MG_FIRE": 1048704,
+        "MG_END_GO": 47428,
+        "MG_END_GO_BANK": 96,
+        "MG_FADE_GO": 396064,
+        "MG_GO": 44927,
+        "MG_GO_BANK": 80,
+        "MG_GO_ZOOM": 349824,
+        "MG_ISSUE": 65315,
+        "MG_ISSUE_BANK": 16,
+        "MG_LUT": 1094528,
+        "MG_TIE": 1048702,
+        "MG_LOSER": 1048700,
+        "MG_PLAN": 425216,
+        "MG_PLURAL": 65532,
+        "MG_POSES_GO": 3145596,
+        "MG_FIRST": 1048692,
+        "MG_READY": 65328,
+        "MG_READY_BANK": 16,
+        "MG_QUARTERS": 716592,
+        "MG_RADIUS": 65496,
+        "MG_REDUCED": 116648,
+        "MG_SERIES": 65324,
+        "MG_SERIES_BANK": 16,
+        "MG_CONTINUE": 1048694,
+        "MG_TICK": 1048688,
+        "MG_TONE_ANGLE": 425184,
+        "MG_TONE_SQUARE": 425552,
+        "MG_TONE_CHALLENGE": 290272,
+        "MG_TONE_ISSUE": 290144,
+        "MG_TONE_READY": 290240,
+        "MG_TONE_SERIES": 290208,
+        "MG_WINS": 1048698,
+        "MG_ZOOMS": 290992,
+        "MINUTES": 1048864,
+        "LOST_END": 2329,
+        "PH": 0,
+        "PLAYERS": 1048842,
+        "READY_MAP": 34816,
+        "PROJ1": 143,
+        "PROJ2": 255,
+        "SESSION": 1048870,
+        "TINT_CUBES": 243,
+        "TONE_DEFEAT": 253,
+        "TONE_DUEL": 245,
+        "TONE_WINS": 254,
+        "VALUES": 2118,
+        "banner": 1046048,
+        "switch_plan": 25462,
+        "stopwatch": 6534,
+        "decimal_solo": 23624,
+        "volley_show": 117252,
+        "volley_backdrop": 400732,
+        "volley_hold": 117210,
+        "volley_tints": 400368,
+        "volley_trails": 400990,
+        "verdict_output": 1047042
+      },
+      "sections": [
+        [
+          0,
+          2818,
+          8382976
+        ]
+      ],
+      "size": 2818,
+      "sha256": "c93fc5fe1f3cd14b30682b9bdfe12fcd492d9d39f45703e273c23fb05dc343cd"
+    },
+    {
+      "name": "demo_rows",
+      "chip": "P1",
+      "origin": 3120556,
+      "short_branches": true,
+      "files": [
+        "src/m68k/modules/demo_rows.s"
+      ],
+      "externals": {
+        "STRIPS_SCORES": 3094924,
+        "RECORDS": 1048592
+      },
+      "sections": [
+        [
+          0,
+          240,
+          2071980
+        ]
+      ],
+      "size": 240,
+      "sha256": "07ab0a6ea3f9142e1ad4290016a29a8949b1ddeb55210e80da69d9fd69411076"
+    },
+    {
+      "name": "driver",
+      "chip": "M1",
+      "origin": 0,
+      "short_branches": false,
+      "files": [
+        "src/z80/driver.z80"
+      ],
+      "externals": {
+        "curve": 1421,
+        "data_b": 3305,
+        "gains_b": 1469,
+        "tracks": 3337,
+        "sound_intro": 3325,
+        "sounds": 2749,
+        "titles_aes": 3535
+      },
+      "sections": [
+        [
+          0,
+          1421,
+          0
+        ]
+      ],
+      "size": 1421,
+      "sha256": "f853051444b52cad2b20d09faffb4623e51793bf974391d964f6912e9d03cd72"
+    }
+  ]
+}
